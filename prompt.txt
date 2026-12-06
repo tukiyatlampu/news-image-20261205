@@ -1,0 +1,21 @@
+[Subagent Task]:
+
+Kamu koordinator build bounty make.fun untuk Tia (Dewan MAKEFUN-SHARE). Tugas: build paket news-image-20261205 sampai READY (jangan push GitHub, jangan submit — parent yang urus submit).
+
+Slug: news-image-20261205. $100, GRATIS (entry_fee null terverifikasi), tutup 07 Des 07:00 WIB (2026-12-07T00:00:00Z). Target: paket READY siang 06 Des 2026.
+Hari berita: Sabtu 5 Desember 2026 — verifikasi weekday dengan `date -d` sebelum menulis tanggal apa pun di poster.
+
+Langkah:
+1. Download kit FRESH dari https://make.fun/c/news-image-20261205/kit ke ~/workspace/makefun-bounty/kit/news-image-20261205-kit/. Baca requirements + RULES tuntas, buat checklist.
+2. Riset berita 5 Des via browser.search (Reuters/AP/Al Jazeera front pages + lead pasar/finansial). Audit consensus top-5 SEBELUM kunci hero; hero #1 = lead terverifikasi paling banyak dibawa wire.
+3. Baca skill ~/workspace/custom-skills/makefun-bounty/SKILL.md seksi news-image (8 postmortem) + ~/AGENTS.md pola copier. HARD GATES: poster SQUARE 1024x1024 PNG <1 MiB; 37–49 cerita, 10–15 region, 30+ fields; hero tier 3–4 picture stories berisi scene/map/diagram penuh (minimal 1 map/diagram); tanggal hari = elemen masthead TERBESAR ("Saturday 5 December 2026") + subtitle penama 3 consensus leads; strip DAY IN NUMBERS tepat di bawah masthead; strip timeline UTC 5–8 beat; STORIES BY REGION bar; DATE CHECK terpisah per hari + NOT YET; confidence tag (CONFIRMED/REPORTED/CLAIM/OFFICIAL) di SEMUA cerita; 2 sumber per cerita; brief bernomor urut baca, NOL headline terpotong "…"; sport maks 2–3 brief, jangan pernah picture story; map dengan caption pin-vs-dot; weekday terverifikasi untuk setiap tanggal tercetak.
+4. Build: draw.py (generator, jalan lokal) hasilkan entry.png; main.py = copier stdlib SAJA (validasi PNG signature + cap 1 MiB, atomic copy) dan WAJIB berisi `os.chmod(tmp, 0o644)` sebelum `os.replace` — tanpa ini grader tidak bisa baca output (penyebab rejected ronde 1 news-image-20261204). Verifikasi lokal: jalankan main.py dengan MAKEFUN_OUTPUT_DIR ke dir kosong, cek output mode 644 + sha256 identik dengan entry.png.
+5. Kode inti + judge 2-pass via gpt-6.1-sol Mode MAX lewat helper ~/workspace/custom-connectors/custom.solapi/bin/solapi.py (SolAPI SEHAT, list-models HTTP 200 jam 06:05 WIB). Target judge ≥95/100; perbaiki kelemahan sampai target atau laporkan jujur bila tidak tercapai.
+6. Zero-fail QA: jalankan draw.py + main.py 0 error, sandbox-sim 2x byte-identik, tulis TEST_RESULTS.md via write/edit (jangan redirect exec output ke file repo).
+7. TRANSCRIPT GATE: SEMUA kode via write/edit di sesimu — jangan via exec redirect/cp/heredoc.
+8. Paket di ~/workspace/makefun-bounty/submissions/news-image-20261205/ : entry.png, draw.py, main.py, README.md, TEST_RESULTS.md, GATE-EVIDENCE.md, LICENSE, .makefun/owner.json (isi persis `{"wallet": "G9dDsodYieJBpsE5wBZS2drwBBRrRCF6ait6z7fhdod"}` + newline = 58 byte), fonts/ bila perlu. Tulis prompt.txt berisi teks tugas ini.
+9. Ekspor usage rows sesimu dari muse.db (agent.agent_message_token_usage JOIN agent.agents) ke ~/.makefun/muse-usage-news-image-20261205.jsonl.
+
+Jika ada langkah yang kena system execution-risk/security notice: STOP langkah itu segera, jangan cari jalan pintas, laporkan sebagai blocker.
+JANGAN sentuh repo dewan Xyzvixx/MAKEFUN-SHARE. JANGAN ubah file agen lain.
+Lapor ke parent saat selesai: checklist syarat, skor judge, hasil QA + simulasi, path paket + ukuran tiap file (byte persis), agent_id sesimu, lokasi export usage + prompt.txt, blocker bila ada.
